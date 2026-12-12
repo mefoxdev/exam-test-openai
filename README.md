@@ -8,7 +8,7 @@
 2. Установите зависимости.
 
    ```bash
-   sudo apt install sbcl cl-yason curl librsvg2-bin coreutils util-linux
+   sudo apt install sbcl cl-yason cl-alexandria cl-trivial-gray-streams curl librsvg2-bin coreutils util-linux
    ```
 
 3. Из папки с проектом запустите команду ниже. Вставьте токен, когда появится приглашение.
@@ -25,6 +25,6 @@
 
 SVG со ссылками на отдельные файлы лучше заранее сохранить со встроенными ресурсами.
 
-Если при запуске ASDF сообщает `Component :YASON not found`, установите `cl-yason` командой из шага 2. Пакет `sbcl` сам по себе не устанавливает эту библиотеку.
+Если ASDF сообщает `Component :ALEXANDRIA not found` или `Component :TRIVIAL-GRAY-STREAMS not found`, установите `cl-alexandria` и `cl-trivial-gray-streams` командой из шага 2. Пакет `cl-yason` в Ubuntu 24.04 не подтягивает эти библиотеки автоматически.
 
 [Telegram Bot API](https://core.telegram.org/bots/api) · [Руководство rsvg-convert](https://manpages.debian.org/trixie/librsvg2-bin/rsvg-convert.1.en.html)

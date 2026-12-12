@@ -5,7 +5,7 @@
     (asdf:load-system :yason)
   (asdf:missing-component (condition)
     (format *error-output*
-            "Не удалось загрузить Yason (~A).~%На Debian или Ubuntu установите зависимости:~%  sudo apt install cl-yason librsvg2-bin~%"
+            "Не удалось загрузить Yason (~A).~%На Debian или Ubuntu установите библиотеки Common Lisp:~%  sudo apt install cl-yason cl-alexandria cl-trivial-gray-streams~%"
             condition)
     (uiop:quit 1)))
 
