@@ -1,7 +1,13 @@
 ;;;; Telegram-бот SVG → PNG. Запуск: sbcl --script bot.lisp
 
 (require :asdf)
-(asdf:load-system :yason)
+(handler-case
+    (asdf:load-system :yason)
+  (asdf:missing-component (condition)
+    (format *error-output*
+            "Не удалось загрузить Yason (~A).~%На Debian или Ubuntu установите зависимости:~%  sudo apt install cl-yason librsvg2-bin~%"
+            condition)
+    (uiop:quit 1)))
 
 (in-package :cl-user)
 

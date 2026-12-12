@@ -11,17 +11,20 @@
    sudo apt install sbcl cl-yason curl librsvg2-bin coreutils util-linux
    ```
 
-3. Откройте Bash в папке с проектом и запустите бота. Вставьте токен, когда появится приглашение.
+3. Из папки с проектом запустите команду ниже. Вставьте токен, когда появится приглашение.
 
    ```bash
-   read -rs -p 'Токен Telegram: ' BOT_TOKEN
-   printf '\n'
-   ./run.sh -t "$BOT_TOKEN"
-   unset BOT_TOKEN
+   bash -c '
+     read -rs -p "Токен Telegram: " token || exit 1
+     printf "\n"
+     exec ./run.sh -t "$token"
+   '
    ```
 
 4. Откройте чат с ботом и отправьте `.svg` как файл. Чтобы остановить бота, нажмите Ctrl+C в терминале.
 
 SVG со ссылками на отдельные файлы лучше заранее сохранить со встроенными ресурсами.
+
+Если при запуске ASDF сообщает `Component :YASON not found`, установите `cl-yason` командой из шага 2. Пакет `sbcl` сам по себе не устанавливает эту библиотеку.
 
 [Telegram Bot API](https://core.telegram.org/bots/api) · [Руководство rsvg-convert](https://manpages.debian.org/trixie/librsvg2-bin/rsvg-convert.1.en.html)
