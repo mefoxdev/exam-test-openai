@@ -28,3 +28,7 @@ SVG со ссылками на отдельные файлы лучше зара
 Если ASDF сообщает `Component :ALEXANDRIA not found` или `Component :TRIVIAL-GRAY-STREAMS not found`, установите `cl-alexandria` и `cl-trivial-gray-streams` командой из шага 2. Пакет `cl-yason` в Ubuntu 24.04 не подтягивает эти библиотеки автоматически.
 
 [Telegram Bot API](https://core.telegram.org/bots/api) · [Руководство rsvg-convert](https://manpages.debian.org/trixie/librsvg2-bin/rsvg-convert.1.en.html)
+
+## Лицензия
+
+[BSD 3-Clause](LICENSE).
